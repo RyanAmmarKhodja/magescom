@@ -1,8 +1,8 @@
-using System.Diagnostics;
-using faturaflow.Models;
+using factustock.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
-namespace faturaflow.Controllers
+namespace factustock.Controllers
 {
     public class HomeController : Controller
     {

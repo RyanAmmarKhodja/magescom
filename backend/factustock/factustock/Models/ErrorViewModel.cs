@@ -1,4 +1,4 @@
-namespace faturaflow.Models
+namespace factustock.Models
 {
     public class ErrorViewModel
     {
