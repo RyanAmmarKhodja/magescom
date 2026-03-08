@@ -199,7 +199,7 @@ namespace factustock.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Companies");
+                    b.ToTable("Company");
                 });
 
             modelBuilder.Entity("factustock.Models.Invoice", b =>
@@ -677,6 +677,31 @@ namespace factustock.Migrations
                     b.HasIndex("PlanId");
 
                     b.ToTable("Subscriptions");
+                });
+
+            modelBuilder.Entity("factustock.Models.SystemSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("InstalledAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("LicenseKey")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("SetupCompleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Version")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SystemSettings");
                 });
 
             modelBuilder.Entity("factustock.Models.User", b =>
