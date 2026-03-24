@@ -83,6 +83,9 @@ namespace factustock.Migrations
                     b.Property<string>("Adresse")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("ArchivedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<int>("CompanyId")
                         .HasColumnType("integer");
 
@@ -94,6 +97,9 @@ namespace factustock.Migrations
 
                     b.Property<string>("FirstName")
                         .HasColumnType("text");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("LastName")
                         .HasColumnType("text");
