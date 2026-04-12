@@ -121,9 +121,6 @@ namespace factustock.Migrations
                     b.Property<string>("N_BP")
                         .HasColumnType("text");
 
-                    b.Property<string>("N_Facture")
-                        .HasColumnType("text");
-
                     b.Property<string>("RC")
                         .HasColumnType("text");
 
@@ -180,9 +177,6 @@ namespace factustock.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("N_BP")
-                        .HasColumnType("text");
-
-                    b.Property<string>("N_Facture")
                         .HasColumnType("text");
 
                     b.Property<string>("Name")
@@ -251,6 +245,9 @@ namespace factustock.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
+                    b.Property<int?>("SupplierId")
+                        .HasColumnType("integer");
+
                     b.Property<decimal>("TTC")
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
@@ -264,6 +261,8 @@ namespace factustock.Migrations
                     b.HasIndex("ClientId");
 
                     b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("SupplierId");
 
                     b.HasIndex("CompanyId", "InvoiceNumber")
                         .IsUnique();
@@ -685,6 +684,71 @@ namespace factustock.Migrations
                     b.ToTable("Subscriptions");
                 });
 
+            modelBuilder.Entity("factustock.Models.Supplier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AI")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Adresse")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("ArchivedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("LegalName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("NIF")
+                        .HasColumnType("text");
+
+                    b.Property<string>("NIS")
+                        .HasColumnType("text");
+
+                    b.Property<string>("N_BL")
+                        .HasColumnType("text");
+
+                    b.Property<string>("N_BP")
+                        .HasColumnType("text");
+
+                    b.Property<string>("RC")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Tel")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.ToTable("Suppliers");
+                });
+
             modelBuilder.Entity("factustock.Models.SystemSettings", b =>
                 {
                     b.Property<int>("Id")
@@ -809,6 +873,10 @@ namespace factustock.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("factustock.Models.Supplier", null)
+                        .WithMany("Invoices")
+                        .HasForeignKey("SupplierId");
+
                     b.Navigation("Client");
 
                     b.Navigation("Company");
@@ -928,6 +996,17 @@ namespace factustock.Migrations
                     b.Navigation("Plan");
                 });
 
+            modelBuilder.Entity("factustock.Models.Supplier", b =>
+                {
+                    b.HasOne("factustock.Models.Company", "Company")
+                        .WithMany("Suppliers")
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
             modelBuilder.Entity("factustock.Models.User", b =>
                 {
                     b.HasOne("factustock.Models.Company", "Company")
@@ -962,6 +1041,8 @@ namespace factustock.Migrations
 
                     b.Navigation("Subscription");
 
+                    b.Navigation("Suppliers");
+
                     b.Navigation("Users");
                 });
 
@@ -991,6 +1072,11 @@ namespace factustock.Migrations
             modelBuilder.Entity("factustock.Models.Role", b =>
                 {
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("factustock.Models.Supplier", b =>
+                {
+                    b.Navigation("Invoices");
                 });
 
             modelBuilder.Entity("factustock.Models.User", b =>

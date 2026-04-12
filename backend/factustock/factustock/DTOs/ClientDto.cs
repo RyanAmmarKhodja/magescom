@@ -20,8 +20,7 @@ namespace factustock.DTOs
         [MaxLength(20)] string? NIF,
         [MaxLength(20)] string? NIS,
         [MaxLength(50)] string? N_BL,
-        [MaxLength(50)] string? N_BP,
-        [MaxLength(50)] string? N_Facture
+        [MaxLength(50)] string? N_BP
     );
 
     public record UpdateClientRequest(
@@ -37,8 +36,7 @@ namespace factustock.DTOs
         [MaxLength(20)] string? NIF,
         [MaxLength(20)] string? NIS,
         [MaxLength(50)] string? N_BL,
-        [MaxLength(50)] string? N_BP,
-        [MaxLength(50)] string? N_Facture
+        [MaxLength(50)] string? N_BP
     );
 
     
@@ -74,7 +72,6 @@ namespace factustock.DTOs
         string? NIS,
         string? N_BL,
         string? N_BP,
-        string? N_Facture,
         bool IsArchived,
         DateTime? ArchivedAt,
         DateTime CreatedAt

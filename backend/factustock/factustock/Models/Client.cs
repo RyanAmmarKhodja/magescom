@@ -8,7 +8,7 @@ namespace factustock.Models
     public class Client
     {
         public int Id { get; set; }
-        public int CompanyId { get; set; }
+        public int CompanyId { get; set; } = 1;
         public ClientType Type { get; set; } = ClientType.Company;
         public string LegalName { get; set; } = string.Empty;
         public string? LastName { get; set; }
@@ -24,7 +24,6 @@ namespace factustock.Models
         public string? NIS { get; set; }
         public string? N_BL { get; set; }
         public string? N_BP { get; set; }
-        public string? N_Facture { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public bool IsArchived { get; set; } = false;
         public DateTime? ArchivedAt { get; set; }
