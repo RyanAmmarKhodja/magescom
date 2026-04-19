@@ -60,7 +60,7 @@ export default function ClientsPage() {
         title="Clients"
         subtitle="Gérez votre portefeuille clients."
         action={
-          <Button onClick={() => setShowCreate(true)}>
+          <Button size="lg" onClick={() => setShowCreate(true)}>
             + Ajouter un client
           </Button>
         }
@@ -72,11 +72,16 @@ export default function ClientsPage() {
       {success && <Alert variant="success" onDismiss={() => setSuccess("")}>{success}</Alert>}
 
       <Card padding="sm" className={styles.tableCard}>
-        <CardHeader
+        <div style={{display:"flex", flexDirection:"row",alignItems:"center",gap:"2em"}}>
+          <CardHeader
           title="Liste des clients"
           subtitle={`${data.totalCount} client${data.totalCount !== 1 ? "s" : ""} trouvé${data.totalCount !== 1 ? "s" : ""}`}
-        />
-
+            />
+        <Button size="lg" onClick={() => setShowCreate(true)}>
+            + Ajouter un client
+          </Button>
+        </div>
+        
         {loading ? (
           <Loading />
         ) : data.items.length === 0 ? (
@@ -95,7 +100,7 @@ export default function ClientsPage() {
                     <th>Téléphone</th>
                     <th>E-mail</th>
                     <th>NIF</th>
-                    <th>Factures</th>
+                    {/* <th>Factures</th> */}
                     <th>Statut</th>
                     <th>Actions</th>
                   </tr>
@@ -125,7 +130,7 @@ export default function ClientsPage() {
                       <td>{client.tel || <span className={styles.muted}>—</span>}</td>
                       <td>{client.email || <span className={styles.muted}>—</span>}</td>
                       <td>{client.nif || <span className={styles.muted}>—</span>}</td>
-                      <td className={styles.centered}>{client.totalInvoices}</td>
+                      {/* <td className={styles.centered}>{client.totalInvoices}</td> */}
                       <td>
                         {client.isArchived
                           ? <Badge variant="warning">Archivé</Badge>
@@ -133,16 +138,16 @@ export default function ClientsPage() {
                         }
                       </td>
                       <td>
-                        <div className={styles.rowActions}>
-                          <Button variant="ghost" size="sm" onClick={() => navigate(`/clients/${client.id}`)}>
+                        <div style={{ display: "flex", justifyContent: "center" }}>
+                          <Button  variant="primary" size="md" onClick={() => navigate(`/clients/${client.id}`)}>
                             Détails
                           </Button>
-                          <Button variant="ghost" size="sm" onClick={() => navigate(`/clients/${client.id}/stats`)}>
+                          {/* <Button variant="ghost" size="sm" onClick={() => navigate(`/clients/${client.id}/stats`)}>
                             Stats
                           </Button>
                           <Button variant="ghost" size="sm" onClick={() => navigate(`/clients/${client.id}/invoices`)}>
                             Factures
-                          </Button>
+                          </Button> */}
                         </div>
                       </td>
                     </tr>

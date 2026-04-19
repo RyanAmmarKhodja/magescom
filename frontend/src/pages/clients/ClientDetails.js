@@ -66,7 +66,7 @@ export default function ClientDetails() {
     return (
       <div>
         <Alert variant="danger">{error}</Alert>
-        <Button variant="secondary" onClick={() => navigate("/clients")} style={{ marginTop: 16 }}>
+        <Button variant="primary" size="md" onClick={() => navigate("/clients")} style={{ marginTop: 16 }}>
           ← Retour aux clients
         </Button>
       </div>
@@ -88,7 +88,7 @@ export default function ClientDetails() {
     { label: "NIS",            value: client.nis },
     { label: "N° BL",          value: client.n_BL },
     { label: "N° BP",          value: client.n_BP },
-    { label: "N° Facture",     value: client.n_Facture },
+   
     { label: "Créé le",        value: new Date(client.createdAt).toLocaleDateString("fr-DZ", { day: "2-digit", month: "2-digit", year: "numeric" }) },
   ];
 
@@ -103,7 +103,7 @@ export default function ClientDetails() {
           </span>
         }
         action={
-          <Button variant="ghost" onClick={() => navigate("/clients")}>
+          <Button variant="primary" size="md" onClick={() => navigate("/clients")}>
             ← Retour aux clients
           </Button>
         }
@@ -124,10 +124,10 @@ export default function ClientDetails() {
           {client.isArchived ? "Restaurer" : "Archiver"}
         </Button>
         <Button variant="secondary" onClick={() => navigate(`/clients/${id}/stats`)}>
-          📊 Statistiques
+          Statistiques
         </Button>
         <Button variant="secondary" onClick={() => navigate(`/clients/${id}/factures`)}>
-          📄 Factures
+           Factures
         </Button>
       </div>
 

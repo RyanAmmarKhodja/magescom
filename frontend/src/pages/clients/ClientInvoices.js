@@ -62,7 +62,7 @@ export default function ClientInvoices() {
         title="Factures du client"
         subtitle={`${invoices.length} facture${invoices.length !== 1 ? "s" : ""}`}
         action={
-          <Button variant="ghost" onClick={() => navigate(`/clients/${id}`)}>
+          <Button variant="primary" size="md" onClick={() => navigate(`/clients/${id}`)}>
             ← Retour au client
           </Button>
         }
