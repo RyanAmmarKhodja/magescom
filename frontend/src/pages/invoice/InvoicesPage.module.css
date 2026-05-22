@@ -1,6 +1,25 @@
-/* ── Clients List Page ─────────────────────── */
+/* ── Invoices List Page ─────────────────────────── */
 
-.tableCard { margin-top: var(--space-4); }
+.searchRow {
+  margin-bottom: var(--space-4);
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 12px;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #8A8886;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+.searchInput:focus { border-bottom: 2px solid var(--color-primary); }
+
+.tableCard { margin-top: var(--space-2); }
 .tableWrapper { overflow-x: auto; }
 
 .table {
@@ -8,7 +27,6 @@
   border-collapse: collapse;
   font-size: var(--font-size-sm);
 }
-.table thead tr { background: transparent; }
 .table th {
   padding: 10px 16px;
   text-align: center;
@@ -23,55 +41,25 @@
   color: var(--color-text);
   border-bottom: 1px solid var(--color-border-light);
   vertical-align: middle;
-  
-}
-table td, table th {
-  text-align: center;       /* Horizontal centering */
-  vertical-align: middle;    /* Vertical centering */
+  text-align: center;
 }
 .table tr:last-child td { border-bottom: none; }
 .table tbody tr:hover td { background: var(--color-bg); transition: background 0.1s; }
 
-/* Name cell — clickable */
-.nameCell {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  cursor: pointer;
-  white-space: nowrap;
-}
-.nameCell:hover .namePrimary { color: var(--color-primary); }
-
-.avatar {
-  width: 36px; height: 36px;
-  background: var(--color-primary-light);
+.invoiceNumber {
+  font-weight: 700;
   color: var(--color-primary);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
+  font-family: monospace;
   font-size: var(--font-size-sm);
-  font-weight: 600;
-  text-transform: uppercase;
-  flex-shrink: 0;
 }
 
-.nameInfo { display: flex; flex-direction: column; }
-.namePrimary {
+.amount {
   font-weight: 600;
-  color: var(--color-text);
-  transition: color var(--transition-fast);
-}
-.nameSecondary {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
-.centered { text-align: center; }
 .muted { color: var(--color-text-muted); }
 
-/* Row actions */
-.rowActions { display: flex; gap: var(--space-1); }
-
-/* Empty state */
 .empty {
   padding: var(--space-12);
   text-align: center;
@@ -79,7 +67,6 @@ table td, table th {
 }
 .emptyIcon { font-size: 36px; display: block; margin-bottom: var(--space-4); }
 
-/* Pagination */
 .pagination {
   display: flex;
   align-items: center;
