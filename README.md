@@ -1,60 +1,50 @@
-# Invoicing Automation
+# Magescom
 
-This project is designed to automate and manage the invoicing workflow for companies and independent professionals.
+Invoicing and stock management for small Algerian businesses, installed on the company's own machine. The interface is in French.
 
-The system focuses on invoice creation, client management, payment tracking, and operational traceability, with an emphasis on clean domain modeling and business-driven design.
+## Features
 
----
+- **Invoices:** create them from the client and product lists and download them as PDFs
+- **Orders and deliveries:** purchase orders, delivery notes and goods-received notes, with PDFs
+- **Stock:** product catalogue, with every stock movement recorded
+- **Contacts:** clients and suppliers, with Algerian legal identifiers (RC, AI, NIF, NIS)
+- **Users:** admin and employee roles, first-run setup wizard
+- **Audit log:** a record of important actions
 
-## Core Features
+## Stack
 
-### Invoice Management
-- Create and manage invoices with multiple line items
-- Automatic calculation of totals (HT, TVA, TTC)
-- Invoice lifecycle handling (draft, issued, paid, overdue)
-- Support for multiple payment methods
+- **Backend:** ASP.NET Core 8, Entity Framework Core, PostgreSQL, QuestPDF, JWT authentication
+- **Frontend:** React 19, organised by feature
 
-### Clients & Companies
-- Manage clients (individuals or companies)
-- Company profile configuration (legal information, identifiers, branding)
-- Client and company linkage to invoices
+## Run it
 
-### Products & Services
-- Product catalog with pricing, tax rates, and stock information
-- Reusable products across invoices
-- Stock level tracking and alerts
+You need the .NET 8 SDK, Node.js and PostgreSQL.
 
-### Automation & Monitoring
-- Scheduled reminders for due and overdue invoices
-- Incoming payment tracking
-- Audit logging of critical actions (creation, updates, status changes)
+**Backend**
 
----
+1. Set the database password in `backend/factustock/factustock/appsettings.json`.
+2. Set a signing key of at least 32 characters, then start the API. Migrations run on startup.
 
-## Architecture Overview
+```bash
+cd backend/factustock/factustock
+export Jwt__Key="$(openssl rand -hex 32)"
+dotnet run --launch-profile http
+```
 
-The application follows a layered architecture:
+**Frontend**
 
-- **Controllers**: HTTP API endpoints
-- **Services**: Business logic and workflow orchestration
-- **Models**: Core entities (Invoice, Client, Product, Company, etc.)
-- **Data**: Entity Framework Core with PostgreSQL
+```bash
+cd frontend
+npm install
+REACT_APP_API_URL=http://localhost:5043/api npm start
+```
 
-UML diagrams are used to model entity relationships, invoice composition, and business responsibilities.
-<p align="center"> <img src="preview/uml.png" width="45%" /></p>
----
+## Database
 
-## Technical Stack
+The schema is described in the [database documentation](docs/database-documentation.md).
 
-- ASP.NET Core (Web API)
-- Entity Framework Core
-- PostgreSQL
-- MVC architecture principles
-- UML-driven domain modeling
+![Database diagram](docs/database-uml.png)
 
----
+## Status
 
-## Project Status
-
-# Ongoing development  
-Planned features include notification systems, payment reconciliation, reporting dashboards, and role-based access control.
+In development. Payment tracking and reminders for overdue invoices are modelled in the database but not finished.
